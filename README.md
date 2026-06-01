@@ -4,7 +4,7 @@
 ![Linux](https://img.shields.io/badge/linux-Debian%2FUbuntu-A81D33?logo=debian&logoColor=white)
 ![Licença](https://img.shields.io/badge/licen%C3%A7a-MIT-blue)
 
-Toolkit em português com scripts, cheatsheets e checklists para administração Linux, Docker, SSH, backups, logs, rede e troubleshooting.
+Toolkit com scripts, cheatsheets e checklists para administração Linux, Docker, SSH, backups, logs, rede e troubleshooting.
 
 O foco é ser simples, prático e útil para tarefas reais de suporte e administração de servidores pequenos, sem prometer automatização mágica nem substituir leitura crítica dos comandos.
 
