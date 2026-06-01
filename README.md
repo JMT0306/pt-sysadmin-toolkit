@@ -36,7 +36,7 @@ chmod +x scripts/*.sh
 
 > Base assumida: Debian/Ubuntu. Muitos comandos também funcionam noutras distribuições Linux, mas os nomes de pacotes e localizações de logs podem variar.
 
-## Exemplos de uso dos scripts
+## Exemplos de uso dos script
 
 ```bash
 # Ver uso de disco e alertar acima de 80%
