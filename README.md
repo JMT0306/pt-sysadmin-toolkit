@@ -148,10 +148,4 @@ troubleshooting
 
 Distribuído sob a licença MIT. Consulte [`LICENSE`](LICENSE).
 
-## Descrição curta sugerida para GitHub
 
-> Toolkit em português com scripts, cheatsheets e checklists para administração Linux, Docker, SSH, backups, logs e troubleshooting.
-
-## Mensagem curta para LinkedIn
-
-Publiquei um toolkit em português para tarefas práticas de administração Linux: scripts Bash, cheatsheets e checklists sobre Docker, SSH, backups, logs, rede e troubleshooting. A ideia é ajudar técnicos, estudantes, homelabbers e developers que gerem VPS pequenas a terem uma referência simples e reutilizável.
