@@ -38,16 +38,41 @@ if [[ ! -r "$log" ]]; then
   exit 1
 fi
 
+if [[ ! -s "$log" ]]; then
+  echo "Resumo do log: $log"
+  echo
+  echo "O ficheiro está vazio; não há pedidos para resumir."
+  exit 0
+fi
+
 echo "Resumo do log: $log"
 echo
 
 echo "Top 10 IPs:"
-awk '{print $1}' "$log" | sort | uniq -c | sort -nr | head -10
+awk '{contagem[$1]++} END {for (valor in contagem) print contagem[valor], valor}' "$log" |
+  sort -k1,1nr -k2,2 |
+  awk 'NR <= 10 {printf "%7d %s\n", $1, $2}'
 
 echo
 echo "Top 10 URLs:"
-awk -F'"' '$2 != "" {split($2, req, " "); print req[2]}' "$log" | sort | uniq -c | sort -nr | head -10
+awk -F'"' '
+  $2 != "" {
+    split($2, pedido, " ")
+    if (pedido[2] != "") contagem[pedido[2]]++
+  }
+  END {for (valor in contagem) print contagem[valor], valor}
+' "$log" |
+  sort -k1,1nr -k2,2 |
+  awk 'NR <= 10 {printf "%7d %s\n", $1, $2}'
 
 echo
 echo "Códigos HTTP mais comuns:"
-awk -F'"' '$3 != "" {split($3, campos, " "); print campos[1]}' "$log" | grep -E '^[0-9]{3}$' | sort | uniq -c | sort -nr
+awk -F'"' '
+  $3 != "" {
+    split($3, campos, " ")
+    if (campos[1] ~ /^[0-9][0-9][0-9]$/) contagem[campos[1]]++
+  }
+  END {for (valor in contagem) print contagem[valor], valor}
+' "$log" |
+  sort -k1,1nr -k2,2 |
+  awk '{printf "%7d %s\n", $1, $2}'

@@ -1,151 +1,125 @@
 # pt-sysadmin-toolkit
 
-![Shell](https://img.shields.io/badge/shell-bash-4EAA25?logo=gnubash&logoColor=white)
-![Linux](https://img.shields.io/badge/linux-Debian%2FUbuntu-A81D33?logo=debian&logoColor=white)
-![Licença](https://img.shields.io/badge/licen%C3%A7a-MIT-blue)
+**Diagnostique e mantenha servidores Linux com scripts seguros, referências rápidas e checklists operacionais em português.**
 
-Toolkit com scripts, cheatsheets e checklists para administração Linux, Docker, SSH, backups, logs, rede e troubleshooting.
+[![CI](https://github.com/JMT0306/pt-sysadmin-toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/JMT0306/pt-sysadmin-toolkit/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/JMT0306/pt-sysadmin-toolkit)](https://github.com/JMT0306/pt-sysadmin-toolkit/releases)
+[![License: MIT](https://img.shields.io/github/license/JMT0306/pt-sysadmin-toolkit)](LICENSE)
+[![Shell: Bash](https://img.shields.io/badge/shell-Bash-4EAA25?logo=gnubash&logoColor=white)](scripts/)
+[![Language: Português](https://img.shields.io/badge/docs-Portugu%C3%AAs-006600)](docs/)
 
-O foco é ser simples, prático e útil para tarefas reais de suporte e administração de servidores pequenos, sem prometer automatização mágica nem substituir leitura crítica dos comandos.
+Quando uma VPS fica sem espaço, uma porta não responde ou um backup precisa de ser validado, procurar comandos dispersos atrasa o diagnóstico. Este toolkit reúne seis scripts Bash, sete cheatsheets e quatro checklists para tarefas comuns de Linux, Docker, SSH, rede, logs e backups — sem esconder os comandos que serão executados.
 
-## Para quem é este toolkit
+> Base principal: Debian/Ubuntu. Muitos comandos funcionam noutras distribuições, mas nomes de pacotes e caminhos de logs podem variar.
 
-- Técnicos de suporte que trabalham com servidores Linux.
-- Administradores de sistemas júnior.
-- Estudantes de redes, sistemas e DevOps.
-- Pessoas com homelab.
-- Developers que mantêm VPS pequenas.
-- Qualquer pessoa que queira uma referência rápida em português.
-
-## Funcionalidades
-
-- Scripts Bash com validação básica, mensagens claras e `--help`.
-- Cheatsheets objetivos para Linux, Docker, Git, SSH, redes, systemd e crontab.
-- Checklists para novo servidor, hardening básico, backups e troubleshooting de rede.
-- Documentação com instalação, exemplos e roadmap.
-- Templates de issues e pull requests para GitHub.
-- Licença MIT.
-
-## Instalação rápida
+## Quick Start
 
 ```bash
-git clone https://github.com/SEU_USERNAME/pt-sysadmin-toolkit.git
+git clone https://github.com/JMT0306/pt-sysadmin-toolkit.git
 cd pt-sysadmin-toolkit
-chmod +x scripts/*.sh
-```
-
-> Base assumida: Debian/Ubuntu. Muitos comandos também funcionam noutras distribuições Linux, mas os nomes de pacotes e localizações de logs podem variar.
-
-## Exemplos de uso dos script
-
-```bash
-# Ver uso de disco e alertar acima de 80%
-./scripts/check-disk-space.sh
-
-# Ver uso de disco com limite personalizado
-./scripts/check-disk-space.sh -t 90
-
-# Criar backup compactado de uma pasta
-./scripts/backup-folder.sh /etc ./backups
-
-# Ver portas abertas e processos associados
-./scripts/check-open-ports.sh
-
-# Simular limpeza Docker sem apagar nada
-./scripts/docker-cleanup.sh --dry-run
-
-# Limpar recursos Docker não usados, com confirmação explícita
-./scripts/docker-cleanup.sh
-
-# Resumir um access log do Nginx
-./scripts/nginx-log-summary.sh /var/log/nginx/access.log
-
-# Mostrar informação básica do sistema
+chmod +x scripts/*.sh demo/demo.sh
 ./scripts/system-info.sh
 ```
 
-## Estrutura do repositório
+Para ver uma demonstração local e não destrutiva com dados de exemplo:
+
+```bash
+./demo/demo.sh
+```
+
+## What's inside
+
+| Recurso | O que resolve | Altera o sistema? |
+| --- | --- | --- |
+| [`check-disk-space.sh`](scripts/check-disk-space.sh) | Lista filesystems e destaca os que atingiram o limite definido | Não |
+| [`check-open-ports.sh`](scripts/check-open-ports.sh) | Mostra portas TCP/UDP abertas com `ss` ou `netstat` | Não |
+| [`system-info.sh`](scripts/system-info.sh) | Recolhe um resumo de sistema, CPU, RAM, disco e IPs | Não |
+| [`nginx-log-summary.sh`](scripts/nginx-log-summary.sh) | Resume IPs, URLs e códigos HTTP de um access log | Não |
+| [`backup-folder.sh`](scripts/backup-folder.sh) | Cria um arquivo `.tar.gz` com timestamp | **Sim: cria ficheiros** |
+| [`docker-cleanup.sh`](scripts/docker-cleanup.sh) | Limpa recursos Docker não usados após confirmação explícita | **Sim: remove recursos** |
+| [`cheatsheets/`](cheatsheets/) | Referências de Linux, Docker, Git, SSH, rede, systemd e crontab | Depende do comando |
+| [`checklists/`](checklists/) | Guias para servidor novo, hardening, rede e recuperação | Depende da ação |
+
+## Examples
+
+```bash
+# Alertar quando um filesystem tem 85% ou mais de utilização
+./scripts/check-disk-space.sh --threshold 85
+
+# Ver portas abertas; sudo revela mais informação de processos
+sudo ./scripts/check-open-ports.sh
+
+# Resumir um access log Nginx real
+./scripts/nginx-log-summary.sh /var/log/nginx/access.log
+
+# Criar um backup de /etc fora da pasta de origem
+mkdir -p "$HOME/backups"
+./scripts/backup-folder.sh /etc "$HOME/backups"
+
+# Inspecionar a limpeza Docker sem remover nada
+./scripts/docker-cleanup.sh --dry-run
+```
+
+Consulte [`docs/exemplos.md`](docs/exemplos.md) para percursos completos de diagnóstico.
+
+## Use cases
+
+- Fazer um inventário rápido de uma pequena VPS Linux.
+- Investigar utilização de disco antes de uma indisponibilidade.
+- Confirmar portas expostas e processos associados.
+- Analisar os pedidos mais frequentes num access log Nginx.
+- Rever recursos Docker antes de uma limpeza conservadora.
+- Criar um backup compactado de uma pasta de configuração.
+- Preparar um servidor Debian/Ubuntu com uma checklist repetível.
+- Diagnosticar problemas básicos de gateway, DNS, firewall e serviço.
+
+## Repository structure
 
 ```text
 pt-sysadmin-toolkit/
-├── scripts/       # Scripts Bash práticos
+├── scripts/       # Scripts Bash pequenos e focados
 ├── cheatsheets/   # Referências rápidas de comandos
 ├── checklists/    # Listas de verificação operacionais
-├── docs/          # Instalação, exemplos e roadmap
-├── .github/       # Templates de issues e pull requests
-├── README.md
-├── CONTRIBUTING.md
-├── SECURITY.md
-├── CHANGELOG.md
-└── LICENSE
+├── docs/          # Instalação, exemplos, demo e roadmap
+├── demo/          # Demo reproduzível com dados sintéticos
+├── tests/         # Testes de fumo para os scripts
+├── assets/        # Orientações para imagens e GIFs verificáveis
+└── .github/       # CI e templates de colaboração
 ```
 
-## Scripts incluídos
+## Safety
 
-| Script | Função |
-| --- | --- |
-| `check-disk-space.sh` | Mostra uso de disco e alerta acima de um limite. |
-| `backup-folder.sh` | Cria backup `.tar.gz` com timestamp. |
-| `check-open-ports.sh` | Lista portas abertas com `ss` ou `netstat`. |
-| `docker-cleanup.sh` | Limpa recursos Docker não usados com confirmação. |
-| `nginx-log-summary.sh` | Resume IPs, URLs e códigos HTTP de logs Nginx. |
-| `system-info.sh` | Mostra dados básicos do sistema sem sudo. |
+Leia cada comando antes de o executar num servidor importante.
 
-## Avisos de segurança
+- `docker-cleanup.sh` é o único script que elimina recursos. O modo padrão exige escrever `LIMPAR`; use `--dry-run` primeiro. Volumes não são removidos.
+- `backup-folder.sh` cria um arquivo no destino e recusa destinos dentro da origem para impedir auto-inclusão acidental.
+- Os restantes scripts são apenas de leitura, embora `sudo` possa revelar informação adicional.
+- Exemplos de firewall, SSH, `rm` e `rsync --delete` nos documentos são referências: adapte-os ao seu ambiente e mantenha uma sessão de recuperação.
+- Este toolkit não substitui backups testados, monitorização ou uma política de segurança.
 
-- Leia qualquer script antes de executar em produção.
-- Teste primeiro em ambiente controlado ou numa VPS descartável.
-- O script `docker-cleanup.sh` remove recursos Docker não usados e exige confirmação explícita.
-- Comandos com `sudo`, firewall, SSH e backups podem causar indisponibilidade se forem usados sem contexto.
-- Este repositório é uma referência prática; a responsabilidade pela execução é de quem administra o sistema.
+Leia [`SECURITY.md`](SECURITY.md) para reportar uma vulnerabilidade e [`docs/instalacao.md`](docs/instalacao.md) para requisitos e validações.
 
-## Porque este projeto existe
+## Contributing
 
-Muitos materiais de administração Linux estão dispersos, em inglês ou demasiado teóricos para quem precisa resolver problemas simples com rapidez. Este projeto junta comandos, scripts e checklists em português para ajudar a diagnosticar, documentar e operar servidores Linux de forma mais consistente.
+Contribuições pequenas são bem-vindas: corrigir um comando, melhorar uma mensagem de erro, adicionar uma fixture de log ou documentar outra distribuição são bons primeiros passos.
 
-## Como contribuir
+```bash
+bash -n scripts/*.sh demo/*.sh tests/*.sh
+shellcheck scripts/*.sh demo/*.sh tests/*.sh
+bash tests/smoke.sh
+```
 
-Contribuições são bem-vindas quando melhoram utilidade, clareza ou segurança:
-
-1. Abra uma issue a explicar o problema ou sugestão.
-2. Faça um fork do repositório.
-3. Crie uma branch pequena e objetiva.
-4. Teste scripts com `bash -n` e, se possível, `shellcheck`.
-5. Abra um pull request usando o template.
-
-Leia [`CONTRIBUTING.md`](CONTRIBUTING.md) antes de enviar alterações.
+Leia [`CONTRIBUTING.md`](CONTRIBUTING.md), abra uma issue e envie um pull request focado.
 
 ## Roadmap
 
-- `v0.1.0`: primeira versão com scripts, cheatsheets, checklists e documentação base.
-- `v0.2.0`: melhorias nos scripts de logs e exemplos de análise.
-- `v0.3.0`: scripts opcionais para PostgreSQL/MySQL.
-- `v0.4.0`: exemplos com systemd timers para tarefas recorrentes.
+- Melhorar análise de logs com saída opcional em CSV/JSON.
+- Acrescentar fixtures e testes para mais formatos de Nginx.
+- Documentar diferenças verificadas entre Debian, Ubuntu e outras distribuições.
+- Avaliar novos scripts apenas quando mantiverem defaults seguros e escopo pequeno.
 
-Veja detalhes em [`docs/roadmap.md`](docs/roadmap.md).
+O plano detalhado está em [`docs/roadmap.md`](docs/roadmap.md).
 
-## Sugestões de topics para GitHub
+## License
 
-```text
-linux
-sysadmin
-bash
-shell
-docker
-networking
-devops
-portuguese
-cheatsheet
-homelab
-ubuntu
-debian
-ssh
-backup
-troubleshooting
-```
-
-## Licença
-
-Distribuído sob a licença MIT. Consulte [`LICENSE`](LICENSE).
-
-
+Distribuído sob a [licença MIT](LICENSE).

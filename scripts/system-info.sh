@@ -44,7 +44,15 @@ echo
 
 echo "CPU:"
 if command -v lscpu >/dev/null 2>&1; then
-  lscpu | awk -F: '/Model name|CPU\(s\)/ {gsub(/^[ \t]+/, "", $2); print "  " $1 ": " $2}' | head -5
+  lscpu | awk -F: '
+    /Model name|CPU\(s\)/ {
+      if (linhas < 5) {
+        gsub(/^[ \t]+/, "", $2)
+        print "  " $1 ": " $2
+        linhas++
+      }
+    }
+  '
 else
   echo "  lscpu não disponível"
 fi

@@ -40,10 +40,10 @@ while [[ $# -gt 0 ]]; do
 done
 
 comandos=(
-  "docker container prune -f"
-  "docker network prune -f"
-  "docker image prune -f"
-  "docker builder prune -f"
+  "container prune -f"
+  "network prune -f"
+  "image prune -f"
+  "builder prune -f"
 )
 
 echo "Este script irá limpar recursos Docker não usados:"
@@ -51,7 +51,9 @@ printf '  - %s\n' "containers parados" "networks não usadas" "imagens dangling"
 echo
 
 echo "Comandos previstos:"
-printf '  %s\n' "${comandos[@]}"
+for comando in "${comandos[@]}"; do
+  printf '  docker %s\n' "$comando"
+done
 echo
 
 if [[ "$dry_run" -eq 1 ]]; then
@@ -67,6 +69,12 @@ if ! command -v docker >/dev/null 2>&1; then
   exit 1
 fi
 
+if ! docker info >/dev/null 2>&1; then
+  echo "Erro: não foi possível comunicar com o Docker daemon." >&2
+  echo "Confirme se o serviço está ativo e se o seu utilizador tem permissão." >&2
+  exit 1
+fi
+
 read -r -p "Escreva LIMPAR para confirmar: " confirmacao
 if [[ "$confirmacao" != "LIMPAR" ]]; then
   echo "Operação cancelada. Nenhuma alteração foi feita."
@@ -74,8 +82,9 @@ if [[ "$confirmacao" != "LIMPAR" ]]; then
 fi
 
 for comando in "${comandos[@]}"; do
-  echo "A executar: $comando"
-  eval "$comando"
+  read -r -a argumentos <<< "$comando"
+  echo "A executar: docker $comando"
+  docker "${argumentos[@]}"
 done
 
 echo "Limpeza Docker concluída."

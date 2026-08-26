@@ -12,8 +12,8 @@ git commit -m "docs: add readme"
 ## Clone
 
 ```bash
-git clone https://github.com/SEU_USERNAME/projeto.git
-cd projeto
+git clone https://github.com/JMT0306/pt-sysadmin-toolkit.git
+cd pt-sysadmin-toolkit
 ```
 
 ## Branch

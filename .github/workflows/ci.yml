@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate Bash syntax
+        run: bash -n scripts/*.sh demo/*.sh tests/*.sh
+
+      - name: Run ShellCheck
+        run: shellcheck scripts/*.sh demo/*.sh tests/*.sh
+
+      - name: Run smoke tests
+        run: bash tests/smoke.sh
+
+      - name: Check repository placeholders
+        run: |
+          if grep -RInE 'SEU[_]USERNAME|YOUR[_]USERNAME|github[.]com/example/' \
+            --include='*.md' --include='*.sh' --include='*.yml' .; then
+            echo "Found an unresolved repository placeholder." >&2
+            exit 1
+          fi

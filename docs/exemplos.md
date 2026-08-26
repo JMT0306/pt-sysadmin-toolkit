@@ -41,6 +41,8 @@ ls -lh backups/
 
 Depois copie o backup para outro servidor ou armazenamento externo.
 
+> O destino tem de ficar fora da origem. Esta validação evita que um arquivo seja incluído no próprio backup.
+
 ## Cenário: verificar portas abertas
 
 ```bash
@@ -72,6 +74,12 @@ Executar com confirmação explícita:
 ```
 
 O relatório mostra IPs mais frequentes, URLs mais acedidas e códigos HTTP mais comuns. Para logs comprimidos, descomprima para um ficheiro temporário antes de analisar.
+
+Para experimentar sem usar logs reais:
+
+```bash
+./demo/demo.sh
+```
 
 ## Cenário: inventário rápido do sistema
 

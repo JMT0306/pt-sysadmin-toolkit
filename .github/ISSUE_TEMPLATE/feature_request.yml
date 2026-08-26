@@ -1,0 +1,49 @@
+name: Pedido de funcionalidade
+description: Propor uma melhoria pequena, útil e segura
+title: "feat: "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problema real
+      description: Que tarefa de Linux ou sysadmin está hoje difícil, lenta ou sujeita a erro?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Solução proposta
+      description: Descreva o comportamento e um exemplo de utilização.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternativas consideradas
+      description: Existe um comando nativo ou uma abordagem mais simples?
+  - type: dropdown
+    id: risk
+    attributes:
+      label: Esta proposta altera o sistema?
+      options:
+        - Não, é apenas de leitura
+        - Sim, cria ou modifica ficheiros
+        - Sim, remove recursos ou altera serviços
+        - Não tenho a certeza
+    validations:
+      required: true
+  - type: textarea
+    id: contribution
+    attributes:
+      label: Disponibilidade para contribuir
+      description: Diga se pretende abrir um pull request ou ajudar com testes/documentação.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Verificações
+      options:
+        - label: Procurei issues e funcionalidades existentes.
+          required: true
+        - label: A proposta não depende de dados privados ou credenciais.
+          required: true

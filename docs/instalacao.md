@@ -5,7 +5,7 @@ Este projeto não precisa de instalação complexa. Basta clonar o repositório 
 ## Clonar o repositório
 
 ```bash
-git clone https://github.com/SEU_USERNAME/pt-sysadmin-toolkit.git
+git clone https://github.com/JMT0306/pt-sysadmin-toolkit.git
 cd pt-sysadmin-toolkit
 ```
 
@@ -47,6 +47,9 @@ sudo ./scripts/check-open-ports.sh
 ## Testes rápidos
 
 ```bash
-bash -n scripts/*.sh
-for script in scripts/*.sh; do "$script" --help; done
+bash -n scripts/*.sh demo/*.sh tests/*.sh
+shellcheck scripts/*.sh demo/*.sh tests/*.sh
+bash tests/smoke.sh
 ```
+
+O ShellCheck é recomendado para contribuir, mas não é necessário para usar os scripts. Em Debian/Ubuntu pode ser instalado com `sudo apt install shellcheck`.

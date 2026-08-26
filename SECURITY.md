@@ -1,26 +1,24 @@
-# Segurança
+# Política de segurança
 
-Este toolkit contém scripts e comandos de administração de sistemas. Leia tudo antes de executar em servidores importantes.
+## Versões suportadas
 
-## Avisos importantes
+Enquanto o projeto estiver na série `0.x`, apenas a versão mais recente recebe correções. O toolkit é uma coleção de scripts e referências, não um serviço com suporte contínuo.
 
-- Não execute scripts sem ler o conteúdo.
-- Teste primeiro num ambiente controlado.
-- Tenha backups antes de alterar serviços, firewall, SSH ou Docker.
-- Não cole tokens, passwords, chaves privadas ou dados sensíveis em issues públicas.
-- Confirme caminhos antes de usar comandos que apagam ou movem dados.
+## Reportar uma vulnerabilidade
 
-## Scripts com atenção especial
+Não publique detalhes exploráveis, credenciais, chaves, logs privados ou dados de servidores numa issue.
 
-- `docker-cleanup.sh`: remove containers parados, networks não usadas, imagens dangling e cache de build após confirmação explícita.
-- Exemplos com `rm`, `--delete`, firewall e SSH devem ser adaptados ao ambiente.
+1. Use o formulário **Report a vulnerability** em [GitHub Security Advisories](https://github.com/JMT0306/pt-sysadmin-toolkit/security/advisories/new).
+2. Inclua o script afetado, impacto, passos mínimos para reproduzir e uma mitigação, se conhecida.
+3. Use apenas dados sintéticos e remova informação identificável.
 
-## Reportar problemas de segurança
+Se o formulário privado não estiver disponível, abra uma issue sem detalhes técnicos e peça ao mantenedor um canal privado. Será feito um esforço razoável para confirmar a receção e avaliar o problema, sem prometer um prazo fixo.
 
-Se encontrar um problema de segurança:
+## Modelo de segurança
 
-1. Não abra issue pública com detalhes exploráveis.
-2. Contacte o mantenedor por um canal privado, se existir no perfil do GitHub.
-3. Se não houver contacto privado, abra uma issue mínima sem segredos e peça canal seguro.
+- `docker-cleanup.sh` remove containers parados, networks não usadas, imagens dangling e cache de build apenas depois de confirmação. Não remove volumes.
+- `backup-folder.sh` cria ficheiros e recusa um destino dentro da origem.
+- Os outros scripts do diretório `scripts/` são apenas de leitura.
+- Cheatsheets e checklists incluem comandos administrativos que devem ser adaptados e revistos antes de executar.
 
-Use o placeholder `SEU_USERNAME` ao adaptar links e contactos para o seu repositório.
+Leia os scripts, teste num ambiente controlado e mantenha um caminho de recuperação antes de alterar SSH, firewall, armazenamento ou serviços.

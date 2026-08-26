@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Pergunta de utilização
+    url: https://github.com/JMT0306/pt-sysadmin-toolkit/discussions
+    about: Use Discussions para dúvidas que não sejam bugs ou pedidos de funcionalidade.

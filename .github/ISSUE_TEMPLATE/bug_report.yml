@@ -1,0 +1,66 @@
+name: Relatório de bug
+description: Reportar um problema reproduzível num script ou documento
+title: "bug: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Obrigado pelo relatório. Remova hosts, IPs, usernames, tokens e outros dados sensíveis.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Área afetada
+      options:
+        - Script Bash
+        - Cheatsheet
+        - Checklist
+        - Documentação
+        - CI ou templates GitHub
+    validations:
+      required: true
+  - type: input
+    id: file
+    attributes:
+      label: Script ou ficheiro
+      placeholder: scripts/nginx-log-summary.sh
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Passos para reproduzir
+      description: Use dados sintéticos e inclua o comando exato.
+      placeholder: |
+        1. Executei `...`
+        2. Observei `...`
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Resultado esperado
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Resultado obtido
+      description: Cole apenas a saída necessária e já anonimizada.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Ambiente
+      placeholder: Ubuntu 24.04, Bash 5.2
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Verificações
+      options:
+        - label: Procurei issues existentes.
+          required: true
+        - label: Removi dados sensíveis e de produção.
+          required: true

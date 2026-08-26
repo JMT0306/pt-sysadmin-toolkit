@@ -1,0 +1,11 @@
+# Local editor and operating-system files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Temporary output created by demos and tests
+*.tmp
+*.log
+assets/*.gif
+assets/*.cast

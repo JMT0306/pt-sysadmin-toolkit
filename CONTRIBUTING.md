@@ -1,49 +1,55 @@
 # Contribuir
 
-Obrigado pelo interesse em contribuir. O objetivo é manter o projeto simples, útil e seguro para tarefas reais de administração Linux.
+Obrigado por ajudar a tornar o `pt-sysadmin-toolkit` mais claro, seguro e útil. Alterações pequenas e verificáveis são mais fáceis de rever e manter.
 
-## Como contribuir
+## Antes de começar
 
-1. Abra uma issue antes de mudanças grandes.
-2. Faça fork do repositório.
-3. Crie uma branch com nome claro, por exemplo `feat/script-backup-db`.
-4. Faça alterações pequenas e fáceis de rever.
-5. Teste localmente.
-6. Abra um pull request com descrição objetiva.
+- Pesquise as issues existentes para evitar duplicados.
+- Abra uma issue antes de uma alteração grande ou de um novo script.
+- Nunca inclua logs de produção sem remover IPs, hosts, usernames, tokens e outros dados sensíveis.
+- Mantenha Debian/Ubuntu como base documentada; indique quando um comando depende de outra distribuição.
 
-## Estilo dos scripts
+Boas primeiras contribuições incluem corrigir documentação, melhorar mensagens de erro, adicionar fixtures de logs sem dados reais e documentar diferenças entre distribuições.
 
-- Usar `#!/usr/bin/env bash`.
-- Usar `set -euo pipefail` quando fizer sentido.
-- Incluir `--help`.
-- Validar argumentos de entrada.
-- Escrever mensagens claras em português.
-- Evitar dependências externas desnecessárias.
-- Não executar ações destrutivas sem confirmação explícita.
-- Adicionar avisos para comandos perigosos.
-- Assumir Debian/Ubuntu como base, indicando limitações quando relevante.
+## Preparar o projeto
 
-## Estilo de Markdown
+```bash
+git clone https://github.com/JMT0306/pt-sysadmin-toolkit.git
+cd pt-sysadmin-toolkit
+chmod +x scripts/*.sh demo/demo.sh tests/smoke.sh
+```
 
-- Usar títulos claros.
-- Preferir exemplos curtos e testáveis.
-- Evitar promessas exageradas.
-- Explicar riscos quando houver comandos destrutivos.
-- Não copiar conteúdo de terceiros sem licença compatível.
+Não existem dependências de runtime além das ferramentas indicadas por cada script. Para desenvolvimento, instale Bash e ShellCheck.
 
-## Como abrir issue
+## Regras para scripts
 
-Inclua, quando aplicável:
+- Use `#!/usr/bin/env bash` e sintaxe compatível com Bash.
+- Use `set -euo pipefail` quando não alterar o comportamento esperado.
+- Implemente `-h` e `--help` e valide todos os argumentos.
+- Prefira defaults apenas de leitura e `--dry-run` para ações destrutivas.
+- Exija confirmação explícita antes de remover recursos.
+- Evite `eval`, dependências desnecessárias e parsing frágil de output humano.
+- Escreva erros acionáveis em `stderr` e devolva um exit code diferente de zero.
+- Comente decisões ou riscos; não traduza o código inteiro em comentários.
 
-- Sistema operativo e versão.
-- Comando executado.
-- Saída obtida.
-- Resultado esperado.
-- Contexto do ambiente, sem expor segredos.
+## Validar alterações
 
-## Como abrir pull request
+Execute a partir da raiz:
 
-- Explique o problema resolvido.
-- Liste ficheiros alterados.
-- Indique testes executados, por exemplo `bash -n scripts/*.sh`.
-- Inclua notas de compatibilidade ou limitações.
+```bash
+bash -n scripts/*.sh demo/*.sh tests/*.sh
+shellcheck scripts/*.sh demo/*.sh tests/*.sh
+bash tests/smoke.sh
+```
+
+Se alterar um script, teste também o caminho feliz, argumentos inválidos, `--help` e um input vazio quando aplicável. Nunca use um servidor de produção como ambiente de teste.
+
+## Pull requests
+
+1. Crie uma branch curta, por exemplo `fix/empty-nginx-log`.
+2. Faça commits focados.
+3. Atualize documentação e testes quando o comportamento mudar.
+4. Preencha o template do pull request e indique exatamente o que executou.
+5. Confirme que o CI está verde.
+
+Ao contribuir, aceita que a sua alteração seja distribuída sob a [licença MIT](LICENSE).
