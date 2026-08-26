@@ -47,7 +47,7 @@ df -hP -x tmpfs -x devtmpfs
 
 echo
 alerta=0
-while read -r filesystem tamanho usado disponivel percentagem montagem; do
+while read -r filesystem tamanho usado _disponivel percentagem montagem; do
   uso=${percentagem%%%}
   if [[ "$uso" =~ ^[0-9]+$ && "$uso" -ge "$limite" ]]; then
     echo "ALERTA: ${filesystem} montado em ${montagem} está com ${percentagem} usado (${usado}/${tamanho})."
